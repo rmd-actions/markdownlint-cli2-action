@@ -47,6 +47,12 @@ export default defineConfig(
 
       "@stylistic/array-bracket-spacing": [ "error", "always" ],
       "@stylistic/dot-location": [ "error", "object" ],
+      "@stylistic/list-style": [ "error", {
+        "overrides": {
+          "{}": { "singleLine": { "spacing": "always" } },
+          "[]": { "singleLine": { "spacing": "always" } }
+        }
+      } ],
       "@stylistic/operator-linebreak": [ "error", "after" ],
 
       "unicorn/no-array-callback-reference": "off",
@@ -68,6 +74,7 @@ export default defineConfig(
     ],
     "rules": {
       "package-json/dependency-version-range": [ "error", { "range": "exact" } ],
+      "package-json/no-overrides-in-published-package": "off",
       "package-json/prefer-files-field": "off",
       "package-json/require-engines": "off",
       "package-json/require-entry-point": "off",
