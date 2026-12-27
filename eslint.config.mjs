@@ -9,7 +9,6 @@ import eslintPluginN from "eslint-plugin-n";
 import eslintPluginStylistic from "@stylistic/eslint-plugin";
 import eslintPluginUnicorn from "eslint-plugin-unicorn";
 
-// eslint-disable-next-line unicorn/no-top-level-side-effects
 export default defineConfig(
   {
     "ignores": [
@@ -46,8 +45,13 @@ export default defineConfig(
       "sort-imports": "off",
       "sort-keys": "off",
 
-      "@stylistic/array-bracket-spacing": [ "error", "always" ],
       "@stylistic/dot-location": [ "error", "object" ],
+      "@stylistic/list-style": [ "error", {
+        "overrides": {
+          "{}": { "singleLine": { "spacing": "always" } },
+          "[]": { "singleLine": { "spacing": "always" } }
+        }
+      } ],
       "@stylistic/operator-linebreak": [ "error", "after" ],
 
       "unicorn/no-array-callback-reference": "off",
@@ -69,6 +73,7 @@ export default defineConfig(
     ],
     "rules": {
       "package-json/dependency-version-range": [ "error", { "range": "exact" } ],
+      "package-json/no-overrides-in-published-package": "off",
       "package-json/prefer-files-field": "off",
       "package-json/require-engines": "off",
       "package-json/require-entry-point": "off",
